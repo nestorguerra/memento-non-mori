@@ -1,5 +1,51 @@
 [
   {
+    "id": "43116936",
+    "topic": "Senescencia",
+    "art": "cell",
+    "group": "clinical",
+    "evidence": "Piloto antes-después en una única mujer de 55 años, con biopsias cutáneas",
+    "model": "Una mujer de 55 años: biopsias de piel preauricular antes de láser de CO₂ y cuatro semanas después. Perfilado espacial unicelular con un panel de 6.000 genes. El resumen no describe un grupo de control.",
+    "title": "Un piloto en una mujer estudia cómo cambia la senescencia de la piel tras láser de CO₂",
+    "summary": "Las biopsias antes y cuatro semanas después mostraron respuestas distintas según el tipo celular: las firmas compuestas de senescencia aumentaron en queratinocitos y disminuyeron en fibroblastos. El piloto de una sola participante no demuestra rejuvenecimiento general ni permite recomendar el procedimiento.",
+    "body": [
+      "¿Qué significa que una intervención cambie la senescencia de la piel si cada tipo de célula responde de forma diferente? Grace T Yu y sus colaboradores exploraron esa pregunta en un piloto de láser de CO₂ publicado el 1 de diciembre de 2026.",
+      "El estudio incluyó a una sola mujer de 55 años. Se tomaron biopsias preauriculares, en la zona delante de la oreja, justo antes del procedimiento y cuatro semanas después. El equipo utilizó transcriptómica espacial a resolución unicelular con un panel de 6.000 genes.",
+      "Después del procedimiento aumentó la proliferación de queratinocitos y de células endoteliales vasculares y linfáticas. En cambio, disminuyó la proliferación de melanocitos, macrófagos y fibroblastos. Por tanto, ni siquiera el cambio de proliferación fue igual en todas las poblaciones.",
+      "También disminuyeron las células no replicantes que expresaban p16 en todos los tipos celulares, mientras que las no replicantes que expresaban p21 disminuyeron en la mayoría. Son resultados de marcadores en las muestras estudiadas, no una demostración directa de que se hayan eliminado todas las células senescentes.",
+      "Al integrar señales mediante puntuaciones compuestas de senescencia, el patrón volvió a ser distinto: aumentaron las firmas de los queratinocitos y disminuyeron las de los fibroblastos. Esta diferencia impide resumir el estudio diciendo simplemente que el láser reduce la senescencia de toda la piel.",
+      "Es lo que más me hace pensar del piloto: un marcador aislado y una firma de varios genes pueden contar partes diferentes de la respuesta. Los autores proponen una reorganización de la senescencia ligada a regeneración, pero esa interpretación necesita comprobarse con más participantes y seguimiento.",
+      "Con una comparación antes-después en una sola persona no se puede generalizar el resultado ni separar con seguridad todos los efectos del procedimiento y de la reparación posterior. El resumen no describe un control, resultados clínicos de rejuvenecimiento o seguridad a largo plazo. Tampoco mide una reducción de edad biológica ni un aumento de longevidad."
+    ],
+    "impact": "Muestra que la respuesta cutánea puede variar según la población celular y el indicador elegido. Sirve para formular preguntas sobre reparación y senescencia; su tamaño de una participante limita mucho cualquier conclusión clínica.",
+    "limit": "Piloto en una sola mujer de 55 años, con biopsias antes y cuatro semanas después. El resumen no describe grupo de control, resultados clínicos de rejuvenecimiento o seguridad a largo plazo. Las firmas cambian en sentidos distintos entre poblaciones y no permiten afirmar una reducción general de senescencia o edad biológica.",
+    "published_at": "2026-12-02",
+    "retrieved_at": "2026-12-02",
+    "reading_basis": "abstract",
+    "slug": "un-piloto-en-una-mujer-estudia-como-cambia-la-senescencia-de-la-piel-tras-laser-de-co2",
+    "date": "1 de diciembre de 2026",
+    "sort": "2026-12-01",
+    "added_sort": "2026-12-02-00000056",
+    "archive": false,
+    "minutes": 3,
+    "author": "Alma Guerra",
+    "source": {
+      "pmid": "43116936",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43116936/",
+      "doi": "10.1097/DSS.0000000000005490",
+      "journal": "Dermatologic surgery : official publication for American Society for Dermatologic Surgery [et al.]",
+      "authors": [
+        "Grace T Yu",
+        "Raymond J Lin",
+        "K-Raman Purushothaman",
+        "Matthew M Avram",
+        "Saranya P Wyles"
+      ],
+      "title": "CO2 Laser Resurfacing Remodels Senescence at Single-Cell Resolution: A Pilot Study.",
+      "publication_date": "2026 Dec 01"
+    }
+  },
+  {
     "id": "43106556",
     "topic": "Senescencia",
     "art": "cell",
