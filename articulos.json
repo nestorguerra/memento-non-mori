@@ -1,5 +1,54 @@
 [
   {
+    "id": "43122322",
+    "topic": "Senescencia",
+    "art": "cell",
+    "group": "preclinical",
+    "evidence": "Experimentos con senescencia inducida por doxorrubicina en cultivos celulares",
+    "model": "Células epiteliales alveolares humanas de tipo II y fibroblastos de ratón en cultivo, con senescencia prematura inducida por doxorrubicina. A549 figura entre las palabras clave del registro. Se analiza además la expresión de Ism1 con la edad en pulmones de ratón.",
+    "title": "ISM1 reduce señales de senescencia provocada por doxorrubicina en cultivos celulares",
+    "summary": "La proteína ISM1 atenuó actividad de β-galactosidasa, marcadores de senescencia y elevación de especies reactivas de oxígeno en los cultivos estudiados. Parte de la respuesta se relacionó con adiponectina y su receptor AdipoR1. No se ha demostrado una terapia pulmonar en personas.",
+    "body": [
+      "Una proteína que libera una célula puede cambiar las señales que reciben sus vecinas. Chenyu Cao y sus colaboradores investigaron si la proteína secretada istmina-1, o ISM1, regula directamente respuestas asociadas a senescencia. El estudio se publicó en The FEBS Journal el 2 de diciembre de 2026.",
+      "El trabajo observó que la expresión de Ism1 disminuía con la edad en pulmones de ratón. Para estudiar una respuesta más concreta, el equipo indujo senescencia prematura con doxorrubicina en células epiteliales alveolares humanas de tipo II y en fibroblastos de ratón cultivados.",
+      "El registro incluye A549 entre sus palabras clave. Esto ayuda a situar el modelo celular, aunque el resumen no ofrece todos los detalles de los cultivos. Los experimentos de senescencia se realizan en células fuera del organismo; no evalúan una intervención en personas.",
+      "En esos cultivos, ISM1 redujo la actividad de β-galactosidasa asociada a senescencia, inhibió la expresión de marcadores moleculares de senescencia y atenuó la elevación de especies reactivas de oxígeno, o ROS, provocada por la doxorrubicina. El resumen no concreta la magnitud de esos cambios.",
+      "Parte de la explicación se relaciona con adiponectina, también llamada APN. ISM1 favoreció su secreción en las células alveolares y la señalización a través del receptor de superficie AdipoR1. El trabajo describe señalización autocrina y paracrina: hacia la propia célula y hacia otras cercanas.",
+      "Me interesa esa conexión porque sitúa la senescencia dentro de una comunicación entre células. La palabra «parcialmente» es importante: los autores no atribuyen toda la respuesta de ISM1 a la adiponectina ni prueban que un único marcador explique el estado completo de la célula.",
+      "Quedan por conocer tamaños de muestra, edades concretas y duración de los experimentos, que no se detallan en el resumen. Atenuar una respuesta inducida por un fármaco no demuestra rejuvenecimiento general, reparación de un pulmón humano o seguridad clínica. El posible papel de ISM1 en envejecimiento y enfermedad pulmonar necesita más pruebas."
+    ],
+    "impact": "Aporta experimentos sobre una proteína secretada y una vía de comunicación relacionada con adiponectina en senescencia inducida. Conecta señales entre células con una pregunta sobre envejecimiento pulmonar, todavía en modelos preclínicos.",
+    "limit": "Experimentos de senescencia prematura inducida por doxorrubicina en cultivos, más observaciones de expresión en pulmones de ratón. El resumen no detalla tamaños muestrales, edades, duración o magnitudes. No demuestra rejuvenecimiento general, eficacia terapéutica pulmonar o seguridad en personas; la vía de adiponectina explica solo parte de la respuesta.",
+    "published_at": "2026-12-04",
+    "retrieved_at": "2026-12-04",
+    "reading_basis": "abstract",
+    "slug": "ism1-reduce-senales-de-senescencia-provocada-por-doxorrubicina-en-cultivos-celulares",
+    "date": "2 de diciembre de 2026",
+    "sort": "2026-12-02",
+    "added_sort": "2026-12-04-00000057",
+    "archive": false,
+    "minutes": 3,
+    "author": "Alma Guerra",
+    "source": {
+      "pmid": "43122322",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43122322/",
+      "doi": "10.1111/febs.70807",
+      "journal": "The FEBS journal",
+      "authors": [
+        "Chenyu Cao",
+        "Xinyi Lin",
+        "Xixi Lin",
+        "Xinyang Lin",
+        "Li Hui Kang",
+        "Nagyeong Heo",
+        "Mahalakshmi Shanmugasundaram",
+        "Ruowen Ge"
+      ],
+      "title": "ISM1 is an antisenescence factor that inhibits genotoxic stress-induced premature senescence.",
+      "publication_date": "2026 Dec 02"
+    }
+  },
+  {
     "id": "43116936",
     "topic": "Senescencia",
     "art": "cell",
