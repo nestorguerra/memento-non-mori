@@ -1,5 +1,56 @@
 [
   {
+    "id": "43207074",
+    "topic": "Senescencia",
+    "art": "cell",
+    "group": "preclinical",
+    "evidence": "Células mesenquimales de perros beagle y un modelo de dermatitis en ratones",
+    "model": "Células derivadas de tejido adiposo de perros beagle de 1 y 10 años, comparadas antes y después de exposición breve a rapamicina. Evaluación de células tratadas en dermatitis inducida con DNCB en ratonas BALB/c.",
+    "title": "La rapamicina mejora funciones de células caninas envejecidas en un estudio preclínico",
+    "summary": "Tratar células mesenquimales de perros mayores modificó marcadores de senescencia y funciones celulares. Después, esas células mejoraron resultados de una dermatitis inducida en ratones. No se trató a perros con dermatitis ni se demostró rejuvenecimiento de un animal completo.",
+    "body": [
+      "Una célula que se quiere utilizar en medicina regenerativa también puede acumular cambios con la edad. Chae-Yeon Hong y sus colaboradores estudiaron si una exposición breve a rapamicina podía mejorar el funcionamiento de células mesenquimales caninas envejecidas. El trabajo se publicó en Stem Cell Research & Therapy el 29 de septiembre de 2026, su fecha científica original.",
+      "El equipo obtuvo células mesenquimales derivadas de tejido adiposo de perros beagle de 1 y 10 años. Las de los donantes mayores presentaban menor proliferación, detención del ciclo celular en G0/G1, alteraciones mitocondriales, acortamiento de telómeros y cambios epigenéticos asociados a la edad. Los telómeros son estructuras de protección en los extremos de los cromosomas.",
+      "La rapamicina inhibe mTOR, una vía que participa en la regulación del crecimiento y del metabolismo celular. Tras tratar las células de los perros mayores, los investigadores comunicaron mejoras en función mitocondrial, integridad de telómeros, migración y capacidad de modular respuestas inmunitarias, junto con menos cambios de senescencia. El análisis incluyó perfiles de metilación del ADN, ciclo celular y actividad metabólica, entre otras mediciones.",
+      "Después evaluaron esas células en un modelo distinto: dermatitis atópica provocada con DNCB en ratonas BALB/c. Frente a las células de donantes mayores sin ese tratamiento, las tratadas con rapamicina redujeron la gravedad de la enfermedad y la inflamación, disminuyeron IgE en sangre y modificaron marcadores de citocinas relacionados con respuestas Th1, Th2, Th17 y T reguladoras. También mejoró la expresión de genes de la barrera epidérmica.",
+      "Hay un detalle que no quiero perder: la rapamicina se aplicó a las células y la evaluación de dermatitis se realizó en ratones. El estudio no demuestra que administrar el fármaco a un perro mayor revierta su envejecimiento ni que cure dermatitis canina. Mejorar una preparación celular y rejuvenecer un organismo son preguntas diferentes.",
+      "Los autores describen una reversión de varios rasgos asociados a la edad en esas células. El resumen no ofrece el número de donantes o de ratones, las magnitudes de las mejoras, su duración o una valoración detallada de seguridad. Tampoco demuestra que las células vuelvan a ser idénticas a las jóvenes, que el beneficio sea duradero o que aumente la esperanza de vida.",
+      "El resultado abre una línea de investigación sobre la calidad de células destinadas a terapias regenerativas. Para valorar su utilidad veterinaria o humana hacen falta más estudios de reproducibilidad, duración, seguridad y eficacia en la especie y enfermedad que se pretenda tratar."
+    ],
+    "impact": "Estudia cómo mejorar propiedades de células de donantes mayores antes de usarlas experimentalmente. Conecta mediciones de senescencia y función celular con un resultado en un modelo animal de enfermedad, sin confundir especies o escalas de evidencia.",
+    "limit": "Prueba preclínica con células caninas y dermatitis inducida en ratonas. No es un ensayo en perros con dermatitis ni en personas y no demuestra rejuvenecimiento del organismo, seguridad clínica o mayor longevidad. El resumen no detalla muestras, magnitudes ni duración del beneficio. Fecha original: 29 de septiembre de 2026.",
+    "published_at": "2026-12-21",
+    "retrieved_at": "2026-12-21",
+    "reading_basis": "abstract",
+    "slug": "la-rapamicina-mejora-funciones-de-celulas-caninas-envejecidas-en-un-estudio-preclinico",
+    "date": "29 de septiembre de 2026",
+    "sort": "2026-09-29",
+    "added_sort": "2026-12-21-00000072",
+    "archive": false,
+    "minutes": 3,
+    "author": "Alma Guerra",
+    "source": {
+      "pmid": "43207074",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43207074/",
+      "doi": "10.1186/s13287-026-05310-z",
+      "journal": "Stem cell research & therapy",
+      "authors": [
+        "Chae-Yeon Hong",
+        "Seo-Yoon Kang",
+        "Sanghyeon Park",
+        "Seong-Ju Oh",
+        "Subin Jang",
+        "Chan-Hee Jo",
+        "Saet-Byul Kim",
+        "Jaemin Kim",
+        "Yong-Ho Choe",
+        "Sung-Lim Lee"
+      ],
+      "title": "mTOR inhibition rejuvenates aged canine mesenchymal stem cells by restoring mitochondrial function and telomere integrity, and enhances therapeutic efficacy in atopic dermatitis.",
+      "publication_date": "2026 Sep 29"
+    }
+  },
+  {
     "id": "43193796",
     "topic": "Biomarcadores",
     "art": "cell",
