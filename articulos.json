@@ -1,5 +1,54 @@
 [
   {
+    "id": "43229192",
+    "topic": "Inflamación",
+    "art": "cell",
+    "group": "preclinical",
+    "evidence": "Cultivos de células endoteliales y macrófagos humanos, con modelos de cocultivo 3D",
+    "model": "Senescencia replicativa en células endoteliales HUVEC y macrófagos derivados de monocitos humanos. Ensayos de apoptosis y eferocitosis, proteómica, esferoides de cocultivo, ARN de célula individual y pruebas de señalización APP-CD74.",
+    "title": "Un estudio en cultivos humanos observa peor eliminación de células endoteliales senescentes",
+    "summary": "Tras entrar en apoptosis, las células endoteliales senescentes conservaron más CD47 y fueron retiradas con menor eficacia por macrófagos. El estudio también analiza señales entre ambas poblaciones, con resultados funcionales que matizan la predicción de una vía APP-CD74.",
+    "body": [
+      "Cuando una célula entra en apoptosis, su retirada por células inmunitarias también importa. Esa limpieza se llama eferocitosis. Katarzyna Sarad y sus colaboradores estudiaron cómo cambia cuando las células endoteliales, que recubren los vasos, presentan senescencia. Cell Communication and Signaling publicó el trabajo el 2 de octubre de 2026, su fecha científica original.",
+      "El grupo indujo senescencia replicativa mediante pases prolongados de células endoteliales de vena umbilical humana, o HUVEC. Las combinó con macrófagos derivados de monocitos humanos. Son experimentos en cultivos, no un ensayo en pacientes con enfermedad vascular.",
+      "Bajo estrés por desprendimiento, las células endoteliales senescentes entraron en apoptosis con menor frecuencia que las de control. Además, las senescentes que sí eran apoptóticas conservaron niveles más altos de CD47, una señal asociada a evitar su eliminación, y fueron retiradas con menor eficacia por los macrófagos. La resistencia a entrar en apoptosis y la menor retirada posterior son dos observaciones distintas.",
+      "El análisis proteómico identificó más de 1.000 proteínas con expresión diferente y vías relacionadas con lisosomas, activación inmunitaria, presentación de antígenos y TNF. En esferoides de cocultivo 3D, el ARN de células individuales mostró poblaciones endoteliales KLF2+, SERPINE1+ y MEOX2+, y tres subgrupos de macrófagos: FOLR2+, CHI3L1+ y MKI67+. También aparecieron diferencias en programas de fagosomas, inflamación y procesamiento de antígenos.",
+      "El programa CellChat señaló una posible comunicación APP-CD74 más intensa con la senescencia. Las células endoteliales expresaban más APP y se predijo mayor señalización hacia macrófagos FOLR2+ y MKI67+ que expresaban CD74. El subgrupo CHI3L1+, adaptado a hipoxia, tenía menos CD74. Estas son predicciones a partir de la expresión, no una demostración completa del mecanismo.",
+      "La comprobación funcional añadió un matiz importante: reducir APP en las células endoteliales no cambió significativamente la cantidad de CD74 en los macrófagos en el modelo paracrino transwell. Por otra parte, APP770 recombinante redujo la expresión y secreción de IL-10 por macrófagos. Este segundo resultado no elimina la limitación del primero ni permite concluir que toda la vía esté confirmada.",
+      "Me parece útil conservar también ese resultado que no confirma la predicción. Ayuda a separar una conexión sugerida por los datos de lo que se ha podido comprobar. El resumen no detalla número de donantes, tamaños muestrales o magnitudes de los principales efectos. No establece una intervención clínica ni demuestra que modificar APP o CD74 mejore la salud vascular o prolongue la vida."
+    ],
+    "impact": "Conecta senescencia endotelial, retirada de células apoptóticas y respuestas de macrófagos. Combina ensayos funcionales y análisis de poblaciones celulares, sin ocultar que la validación de APP-CD74 dejó un resultado negativo.",
+    "limit": "Estudio preclínico en cultivos humanos. La predicción APP-CD74 no equivale a un mecanismo plenamente confirmado: reducir APP no modificó significativamente CD74 en el ensayo descrito. No prueba eficacia clínica ni mayor longevidad; el resumen no aporta muestras o magnitudes principales. Fecha original: 2 de octubre de 2026.",
+    "published_at": "2026-12-25",
+    "retrieved_at": "2026-12-25",
+    "reading_basis": "abstract",
+    "slug": "un-estudio-en-cultivos-humanos-observa-peor-eliminacion-de-celulas-endoteliales-senescentes",
+    "date": "2 de octubre de 2026",
+    "sort": "2026-10-02",
+    "added_sort": "2026-12-25-00000073",
+    "archive": false,
+    "minutes": 3,
+    "author": "Alma Guerra",
+    "source": {
+      "pmid": "43229192",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43229192/",
+      "doi": "10.1186/s12964-026-03275-3",
+      "journal": "Cell communication and signaling : CCS",
+      "authors": [
+        "Katarzyna Sarad",
+        "Weronika Waluś",
+        "Gabriela Burda",
+        "Krzysztof Szade",
+        "Małgorzata Bzowska",
+        "Krzysztof Guzik",
+        "Józef Dulak",
+        "Agnieszka Jaźwa-Kusior"
+      ],
+      "title": "Endothelial senescence impairs efferocytosis and alters macrophage responses: insights into APP-CD74 signaling.",
+      "publication_date": "2026 Oct 02"
+    }
+  },
+  {
     "id": "43207074",
     "topic": "Senescencia",
     "art": "cell",
