@@ -1,118 +1,193 @@
 (() => {
   'use strict';
-  const $ = (s,root=document) => root.querySelector(s);
-  const $$ = (s,root=document) => [...root.querySelectorAll(s)];
-  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const goToNews=()=>$('#noticias')?.scrollIntoView({behavior:reduceMotion?'instant':'smooth'});
-  let scrollFrame=0;
-  const paintScroll=()=>{
-    const max=document.documentElement.scrollHeight-window.innerHeight;
-    const progress=$('#reading-progress');
-    if(progress)progress.style.transform='scaleX('+(max>0?Math.min(1,window.scrollY/max):0)+')';
-    $('#site-header')?.classList.toggle('is-scrolled',window.scrollY>80);
-    scrollFrame=0;
+  const $ = (s, root = document) => root.querySelector(s);
+  const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+
+  // Los enlaces antiguos a la portada con filtros llevan ahora al archivo.
+  const params = new URLSearchParams(location.search);
+  const isHome = document.body.classList.contains('home');
+  if (isHome && ['tema', 'evidencia', 'q', 'guardados', 'buscar'].some(key => params.has(key))) {
+    location.replace('archivo/index.html' + location.search);
+    return;
+  }
+
+  let frame = 0;
+  const paintScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const progress = $('#reading-progress');
+    if (progress) progress.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+    $('#site-header')?.classList.toggle('is-scrolled', scrollY > 80);
+    frame = 0;
   };
-  window.addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(paintScroll);},{passive:true});
-  window.addEventListener('resize',paintScroll);
+  const requestScroll = () => { if (!frame) frame = requestAnimationFrame(paintScroll); };
+  addEventListener('scroll', requestScroll, { passive: true });
+  addEventListener('resize', requestScroll);
   paintScroll();
-  if(!reduceMotion&&'IntersectionObserver' in window){
-    const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{
-      if(entry.isIntersecting){entry.target.classList.add('reveal-in');reveal.unobserve(entry.target);}
-    }),{threshold:.07});
-    $$('.opening-grid,.feature-card,.human-intro,.news-card[data-article],.voice').forEach(el=>reveal.observe(el));
-  }
-  let saved = new Set();
-  try { const raw=JSON.parse(localStorage.getItem('mnm-lecturas')||'[]'); if(Array.isArray(raw))saved=new Set(raw.filter(x=>typeof x==='string')); }catch(_){}
+
   let toastTimer;
-  const toast = text => { const box=$('#toast'); if(!box)return;box.textContent=text;box.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{box.hidden=true},2800); };
-  function syncSaved(){
-    $$('.save-button,[data-save-article]').forEach(b=>{ const on=saved.has(b.dataset.id);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Quitar de guardados':'Guardar artículo');const label=$('[data-save-label]',b);if(label)label.textContent=on?'Guardado':'Guardar artículo'; });
-    $$('[data-saved-count]').forEach(x=>x.textContent=String(saved.size));
+  const toast = text => {
+    const box = $('#toast');
+    if (!box) return;
+    box.textContent = text;
+    box.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { box.hidden = true; }, 2800);
+  };
+  const copy = async (text, done) => {
+    try { await navigator.clipboard.writeText(text); toast(done); return true; } catch (_) { return false; }
+  };
+
+  // Menú del móvil: funciona sin JavaScript; aquí solo se cierra al salir o al elegir.
+  const menu = $('.nav-menu');
+  if (menu) {
+    document.addEventListener('click', event => {
+      if (menu.open && (!menu.contains(event.target) || event.target.closest('.nav-sheet a'))) menu.open = false;
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); }
+    });
   }
-  document.addEventListener('click',e=>{
-    const b=e.target.closest('.save-button,[data-save-article]');
-    if(!b)return;
-    const id=b.dataset.id;
-    const was=saved.has(id);was?saved.delete(id):saved.add(id);
-    let persisted=true;
-    try{localStorage.setItem('mnm-lecturas',JSON.stringify([...saved]));}catch(_){persisted=false;}
-    syncSaved();if($('#news-grid'))refresh();
-    toast(was?'Artículo eliminado de guardados':persisted?'Artículo guardado en este navegador':'Guardado durante esta visita');
+
+  // Noticias guardadas, solo en este navegador.
+  let saved = new Set();
+  try {
+    const stored = JSON.parse(localStorage.getItem('mnm-lecturas') || '[]');
+    if (Array.isArray(stored)) saved = new Set(stored.filter(id => typeof id === 'string'));
+  } catch (_) {}
+  let refresh = () => {};
+  const syncSaved = () => {
+    $$('.save-button,[data-save-article]').forEach(button => {
+      const on = saved.has(button.dataset.id), label = $('[data-save-label]', button);
+      button.setAttribute('aria-pressed', String(on));
+      if (label) label.textContent = on ? 'Guardada' : 'Guardar';
+      else button.setAttribute('aria-label', on ? 'Quitar de guardadas' : 'Guardar noticia');
+    });
+    $$('[data-saved-count]').forEach(count => { count.textContent = saved.size; count.hidden = !saved.size; });
+  };
+  document.addEventListener('click', event => {
+    const button = event.target.closest('.save-button,[data-save-article]');
+    if (!button) return;
+    const id = button.dataset.id, was = saved.has(id);
+    if (was) saved.delete(id); else saved.add(id);
+    let kept = true;
+    try { localStorage.setItem('mnm-lecturas', JSON.stringify([...saved])); } catch (_) { kept = false; }
+    syncSaved();
+    refresh();
+    toast(was ? 'Quitada de guardadas' : kept ? 'Guardada en este navegador' : 'Guardada hasta que cierres la página');
   });
   syncSaved();
-  const searchPanel=$('#search-panel'), search=$('#search');
-  let searchTrigger;
-  function closeSearch(){
-    if(!searchPanel)return;
-    searchPanel.hidden=true;
-    $$('[data-toggle-search]').forEach(b=>b.setAttribute('aria-expanded','false'));
-    searchTrigger?.focus({preventScroll:true});
-  }
-  $$('[data-toggle-search]').forEach(b=>b.addEventListener('click',()=>{
-    if(!searchPanel){window.location.href=b.dataset.home+'?buscar=1#noticias';return;}
-    searchTrigger=b;
-    if(!searchPanel.hidden){closeSearch();return;}
-    searchPanel.hidden=false;b.setAttribute('aria-expanded','true');
-    goToNews();search.focus({preventScroll:true});
-  }));
-  $('[data-close-search]')?.addEventListener('click',closeSearch);
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&searchPanel&&!searchPanel.hidden)closeSearch();});
-  const copy=$('[data-copy]');
-  if(copy)copy.addEventListener('click',async()=>{
-    const url=new URL(window.location.href);
-    if(url.protocol==='file:'){toast('Vista local: enlace de publicación pendiente');return;}
-    try{await navigator.clipboard.writeText(url.href);toast('Enlace copiado');}catch(_){toast('Puede copiar el enlace desde la barra del navegador');}
+
+  $('[data-copy]')?.addEventListener('click', async () => {
+    if (!await copy($('link[rel=canonical]')?.href || location.href, 'Enlace copiado')) toast('No he podido copiarlo. Cópialo desde la barra del navegador');
   });
-  if(!$('#news-grid'))return;
-  const cards=$$('.news-card[data-article]',$('#news-grid'));
-  const topicButtons=$$('.filter[data-topic]'), evidence=$('#evidence'), order=$('#order'), count=$('#results-count'), shown=$('#shown-count'), load=$('#load-more'), empty=$('#empty'), clear=$('#clear-filters');
-  let topic='Todos',onlySaved=false,limit=30;
-  const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-  const params=new URLSearchParams(location.search);
-  if(params.get('tema')&&topicButtons.some(b=>b.dataset.topic===params.get('tema')))topic=params.get('tema');
-  if(evidence&&[...evidence.options].some(o=>o.value===params.get('evidencia')))evidence.value=params.get('evidencia');
-  if(params.has('q'))search.value=params.get('q');
-  if(params.has('buscar')||search.value){searchPanel.hidden=false;$$('[data-toggle-search]').forEach(b=>b.setAttribute('aria-expanded','true'));}
-  function updateUrl(){
-    const p=new URLSearchParams();
-    if(topic!=='Todos')p.set('tema',topic);
-    if(search.value)p.set('q',search.value);
-    if(evidence.value!=='all')p.set('evidencia',evidence.value);
-    if(onlySaved)p.set('guardados','1');
-    try{history.replaceState(null,'',location.pathname+(p.size?'?'+p.toString():'')+location.hash);}catch(_){}
-  }
-  function refresh(){
-    const q=norm(search.value.trim());
-    let matches=cards.filter(c=>(topic==='Todos'||c.dataset.topic===topic)&&(!q||norm(c.dataset.search).includes(q))&&(evidence.value==='all'||c.dataset.group===evidence.value)&&(!onlySaved||saved.has(c.dataset.article)));
-    if(order.value==='oldest')matches.sort((a,b)=>a.dataset.sort.localeCompare(b.dataset.sort));else if(order.value==='study')matches.sort((a,b)=>b.dataset.sort.localeCompare(a.dataset.sort));else if(order.value==='title')matches.sort((a,b)=>a.dataset.title.localeCompare(b.dataset.title,'es'));else matches.sort((a,b)=>b.dataset.added.localeCompare(a.dataset.added));
-    cards.forEach(c=>{c.hidden=true;});
-    const grid=$('#news-grid');
-    matches.forEach((c,i)=>{
-      c.hidden=i>=limit;c.dataset.position=String(i%6);
-      if(grid.children[i]!==c)grid.insertBefore(c,grid.children[i]||null);
+  $$('[data-copy-feed]').forEach(button => button.addEventListener('click', async () => {
+    const field = $('input', button.parentElement);
+    if (!await copy(field.value, 'Dirección copiada. Pégala en tu app de RSS')) { field.focus(); field.select(); toast('Está seleccionada: cópiala con tu teclado'); }
+  }));
+
+  // Glosario: la explicación se abre debajo del párrafo, sin salir de la noticia.
+  $$('.term').forEach((term, index) => {
+    const id = `palabra-${index}`;
+    term.setAttribute('role', 'button');
+    term.setAttribute('aria-expanded', 'false');
+    const toggle = () => {
+      const open = document.getElementById(id);
+      if (open) { open.remove(); term.setAttribute('aria-expanded', 'false'); term.removeAttribute('aria-controls'); return; }
+      const note = document.createElement('div');
+      note.className = 'term-note';
+      note.id = id;
+      note.setAttribute('role', 'note');
+      const name = document.createElement('strong');
+      name.textContent = `${term.dataset.term}. `;
+      const more = document.createElement('a');
+      more.href = term.href;
+      more.textContent = 'Ver el glosario';
+      note.append(name, `${term.dataset.definition} `, more);
+      let after = term.closest('p');
+      while (after.nextElementSibling?.classList.contains('term-note')) after = after.nextElementSibling;
+      after.after(note);
+      term.setAttribute('aria-expanded', 'true');
+      term.setAttribute('aria-controls', id);
+    };
+    term.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      toggle();
     });
-    topicButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===topic)));
-    const visible=Math.min(limit,matches.length);
-    const filtered=topic!=='Todos'||q||evidence.value!=='all';
-    count.textContent=onlySaved?matches.length+' '+(matches.length===1?'artículo guardado':'artículos guardados'):filtered?matches.length+' '+(matches.length===1?'resultado':'resultados'):'Explora la actualidad científica';
-    shown.textContent=visible<matches.length?'Más investigaciones por descubrir':'Sigue leyendo, sigue preguntando.';
-    load.hidden=visible>=matches.length;
-    empty.hidden=matches.length>0;
-    clear.hidden=topic==='Todos'&&!q&&evidence.value==='all'&&!onlySaved;
-    $$('#saved-toggle').forEach(b=>{b.setAttribute('aria-pressed',String(onlySaved));b.setAttribute('aria-label',onlySaved?'Ver todos los artículos':'Ver artículos guardados');});
+    term.addEventListener('keydown', event => { if (event.key === ' ') { event.preventDefault(); toggle(); } });
+  });
+
+  // Archivo: buscador y filtros.
+  const grid = $('#news-grid');
+  if (!grid) return;
+  const PAGE = 24;
+  const cards = $$('[data-article]', grid), themes = $$('[data-theme]');
+  const search = $('#search'), evidence = $('#evidence'), topic = $('#topic'), order = $('#order');
+  const savedToggle = $('#saved-toggle'), chip = $('#hallmark-chip'), clear = $('#clear-filters');
+  const has = (select, value) => [...select.options].some(option => option.value === value);
+  const norm = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const NAMES = JSON.parse($('#hallmark-names').textContent);
+  // Valores que usaban los enlaces de la versión anterior.
+  const OLD = { clinical: '4', observational: '3', preclinical: 'preclinico', computational: 'otros', review: 'otros' };
+  const level = OLD[params.get('evidencia')] || params.get('evidencia');
+  let theme = themes.some(b => b.dataset.theme === params.get('para')) ? params.get('para') : 'todos';
+  let hallmark = Object.hasOwn(NAMES, params.get('clave') || '') ? params.get('clave') : '';
+  let onlySaved = params.get('guardados') === '1', limit = PAGE;
+  if (has(evidence, level)) evidence.value = level;
+  if (has(topic, params.get('tema'))) topic.value = params.get('tema');
+  search.value = params.get('q') || '';
+
+  const updateUrl = () => {
+    const next = new URLSearchParams();
+    if (theme !== 'todos') next.set('para', theme);
+    if (hallmark) next.set('clave', hallmark);
+    if (topic.value !== 'all') next.set('tema', topic.value);
+    if (search.value.trim()) next.set('q', search.value.trim());
+    if (evidence.value !== 'all') next.set('evidencia', evidence.value);
+    if (onlySaved) next.set('guardados', '1');
+    try { history.replaceState(null, '', location.pathname + (next.size ? `?${next}` : '')); } catch (_) {}
+  };
+  const inLevel = card => evidence.value === 'all' || card.dataset.level === evidence.value || (evidence.value === 'preclinico' && ['1', '2'].includes(card.dataset.level));
+  const SORT = {
+    newest: (a, b) => b.dataset.added.localeCompare(a.dataset.added),
+    study: (a, b) => b.dataset.sort.localeCompare(a.dataset.sort),
+    oldest: (a, b) => a.dataset.sort.localeCompare(b.dataset.sort),
+    title: (a, b) => a.dataset.title.localeCompare(b.dataset.title, 'es'),
+  };
+  refresh = () => {
+    const words = norm(search.value).split(/\s+/).filter(Boolean);
+    const matches = cards.filter(card => (theme === 'todos' || card.dataset.themes.split(' ').includes(theme))
+      && (!hallmark || card.dataset.hallmarks.split(' ').includes(hallmark))
+      && (topic.value === 'all' || card.dataset.topic === topic.value)
+      && inLevel(card) && (!onlySaved || saved.has(card.dataset.article))
+      && words.every(word => norm(card.dataset.search).includes(word))).sort(SORT[order.value]);
+    cards.forEach(card => { card.hidden = true; });
+    matches.forEach((card, i) => { card.hidden = i >= limit; grid.append(card); });
+    themes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.theme === theme)));
+    savedToggle.setAttribute('aria-pressed', String(onlySaved));
+    chip.hidden = !hallmark;
+    chip.textContent = hallmark ? `Clave: ${NAMES[hallmark]} ×` : '';
+    chip.setAttribute('aria-label', hallmark ? `Quitar la clave ${NAMES[hallmark]}` : '');
+    const filtered = theme !== 'todos' || hallmark || topic.value !== 'all' || evidence.value !== 'all' || onlySaved || words.length;
+    // Sin filtros no se anuncia ningún total: es una newsletter, no un inventario.
+    $('#results-count').textContent = onlySaved && !saved.size ? 'Todavía no has guardado ninguna noticia'
+      : filtered ? `${matches.length} ${matches.length === 1 ? 'noticia' : 'noticias'}` : 'Todas las noticias';
+    $('#load-more').hidden = matches.length <= limit;
+    $('#empty').hidden = matches.length > 0;
+    clear.hidden = !filtered;
     updateUrl();
-    paintScroll();
-  }
-  topicButtons.forEach(b=>b.addEventListener('click',()=>{topic=b.dataset.topic;limit=30;refresh();}));
-  search.addEventListener('input',()=>{limit=30;refresh();});
-  $('#clear-search').addEventListener('click',()=>{search.value='';limit=30;refresh();search.focus();});
-  evidence.addEventListener('change',()=>{limit=30;refresh();});
-  order.addEventListener('change',()=>{limit=30;refresh();});
-  load.addEventListener('click',()=>{limit+=9;refresh();});
-  clear.addEventListener('click',()=>{topic='Todos';search.value='';evidence.value='all';onlySaved=false;limit=30;refresh();});
-  $('#saved-toggle').addEventListener('click',()=>{onlySaved=!onlySaved;limit=30;refresh();goToNews();});
-  onlySaved=params.get('guardados')==='1';
+    requestScroll();
+  };
+  const change = action => () => { action?.(); limit = PAGE; refresh(); };
+  themes.forEach(button => button.addEventListener('click', change(() => { theme = button.dataset.theme; })));
+  search.addEventListener('input', change());
+  [evidence, topic, order].forEach(select => select.addEventListener('change', change()));
+  savedToggle.addEventListener('click', change(() => { onlySaved = !onlySaved; }));
+  chip.addEventListener('click', change(() => { hallmark = ''; }));
+  clear.addEventListener('click', change(() => { theme = 'todos'; hallmark = ''; topic.value = 'all'; evidence.value = 'all'; onlySaved = false; search.value = ''; }));
+  $('#load-more').addEventListener('click', () => { const first = $$('[data-article]:not([hidden])', grid).length; limit += PAGE; refresh(); $$('[data-article]', grid)[first]?.querySelector('.card-title a').focus(); });
   refresh();
+  if (params.has('buscar')) search.focus();
 })();
 
 // The camera travels along a conceptual helix. Scrolling remains native.

@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://memento-non-mori-livid.vercel.app/sitemap.xml
