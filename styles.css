@@ -435,10 +435,9 @@ p{text-wrap:pretty}
   .edition-pages{grid-template-columns:minmax(0,1fr)}
   .edition-pages [rel=next]{text-align:left}
 }
-@media(max-width:380px){
-  .brand-name{font-size:18px}
-  .nav-tools .saved-link{display:none}
-}
+/* Hasta 440 px no caben todos los botones: «Tus guardadas» queda dentro del menú. */
+@media(max-width:440px){.nav-tools .saved-link{display:none}}
+@media(max-width:380px){.brand-name{font-size:18px}}
 
 /* Apertura del ADN */
 .dna-journey { position: relative; color: var(--light); background: var(--night); isolation: isolate; }
