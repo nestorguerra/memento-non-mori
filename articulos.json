@@ -1,5 +1,136 @@
 [
   {
+    "id": "43242008",
+    "topic": "Senescencia",
+    "group": "preclinical",
+    "level": 1,
+    "people": null,
+    "themes": [
+      "laboratorio"
+    ],
+    "hallmarks": [
+      "proteostasis",
+      "senescencia",
+      "mitocondrias"
+    ],
+    "title": "Por qué las células del disco entre vértebras pierden una defensa",
+    "summary": "Al recuperar una proteína que las protege del daño oxidativo, las células de los discos entre las vértebras mostraron menos señales de envejecimiento en el laboratorio.",
+    "seen": "En los cultivos, recuperar la proteína PRDX5 redujo las señales de senescencia celular.",
+    "who": "Células del centro del disco entre vértebras y pruebas en un organismo vivo. El resumen no indica la especie, la cantidad de muestras ni la duración.",
+    "takeaway": "Lo que me llama la atención es que una célula puede quedarse sin una defensa porque ella misma la destruye.",
+    "body": [
+      "Entre tus vértebras hay discos que amortiguan el movimiento. En su centro hay una zona blanda, el núcleo pulposo. En los discos deteriorados, el equipo de Zeng Xu encontró allí más cantidad de una proteína llamada FBXL3.",
+      "¿Por qué importa? FBXL3 marca otra proteína, PRDX5, para que la célula la desmonte. Y PRDX5 ayuda a protegerla de unas moléculas reactivas que, si se acumulan, pueden dañarla. Es lo que se conoce como estrés oxidativo.",
+      "Aquí hay algo curioso. Las proteínas HSP40 y HSP70 ayudan a mantener estable a FBXL3. Así que, al proteger a la que pone la marca, favorecen que la célula se deshaga de su defensa.",
+      "Con más FBXL3, las mitocondrias, que proporcionan energía a la célula, funcionaban peor. También se aceleraba la senescencia, un estado en el que la célula sigue viva pero deja de dividirse.",
+      "En los cultivos probaron a frenar FBXL3 y también a recuperar PRDX5. En ambos casos disminuyeron el estrés oxidativo, los problemas para obtener energía y las señales de senescencia.",
+      "El equipo también redujo la producción de FBXL3 en un organismo vivo. El tejido del disco conservó mejor su estructura y el efecto dependía de PRDX5. El resumen no dice en qué especie hicieron esa prueba."
+    ],
+    "impact": "Saber por qué se pierde una defensa ayuda a entender qué les pasa a las células cuando se deteriora el disco.",
+    "limit": "El resumen no da cifras para saber cuánto cambió cada medida. Conservar mejor el tejido en un experimento no demuestra que se pueda aliviar el dolor de espalda en personas.",
+    "evidence": "Experimentos en células y en un organismo vivo de especie sin especificar en el resumen",
+    "model": "Células del núcleo pulposo en cultivo. Pruebas complementarias en un organismo vivo para estudiar qué ocurre al reducir FBXL3 y qué papel tiene PRDX5.",
+    "art": "cell",
+    "reading_basis": "abstract",
+    "published_at": "2026-12-28",
+    "retrieved_at": "2026-12-28",
+    "slug": "por-que-las-celulas-del-disco-entre-vertebras-pierden-una-defensa",
+    "date": "25 de diciembre de 2026",
+    "archive": false,
+    "minutes": 2,
+    "week": "2026-W53",
+    "author": "Alma Guerra",
+    "url": "https://memento-non-mori-livid.vercel.app/noticias/por-que-las-celulas-del-disco-entre-vertebras-pierden-una-defensa/index.html",
+    "source": {
+      "pmid": "43242008",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43242008/",
+      "doi": "10.1002/advs.79428",
+      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "authors": [
+        "Zeng Xu",
+        "Hui Wang",
+        "Wenyu Zhang",
+        "Jinquan Ma",
+        "Shatong He",
+        "Zhengzhong Lu",
+        "Genjiang Zheng",
+        "Fazhi Zang",
+        "Yunhao Wang",
+        "Xiaodong Wu",
+        "Chen Yang",
+        "Huajiang Chen"
+      ],
+      "title": "A Chaperone-Controlled Proteostasis Checkpoint Governs Antioxidant Defense and Disc Degeneration.",
+      "publication_date": "2026 Dec 25"
+    }
+  },
+  {
+    "id": "43242845",
+    "topic": "Salud femenina",
+    "group": "preclinical",
+    "level": 2,
+    "people": null,
+    "themes": [
+      "laboratorio"
+    ],
+    "hallmarks": [
+      "senescencia",
+      "mitocondrias"
+    ],
+    "title": "La metformina redujo signos de senescencia en placentas de ratón",
+    "summary": "En ratonas con un cuadro parecido a la preeclampsia precoz, la placenta mostró menos señales de envejecimiento celular con metformina. El estudio no probó el fármaco en embarazadas.",
+    "seen": "En las ratonas, la metformina redujo las señales de senescencia en la placenta y suavizó los síntomas del cuadro experimental.",
+    "who": "Ratonas, células humanas en cultivo y muestras de placentas humanas. El resumen no indica cuántas ni durante cuánto tiempo.",
+    "takeaway": "Si lees que se estudiaron placentas humanas, fíjate en quién recibió el fármaco.",
+    "body": [
+      "En el laboratorio, la metformina redujo las señales de envejecimiento celular de la placenta. Al leer que también había muestras humanas, me surgió una pregunta. ¿Qué parte del estudio se hizo en personas?",
+      "La preeclampsia precoz es una complicación grave del embarazo en la que la placenta no funciona bien. El equipo de Huihui Yu comparó muestras de placentas de embarazos con y sin esta complicación, de un tiempo de gestación parecido.",
+      "En las placentas con preeclampsia vieron más señales de senescencia. Así se llama el estado en el que una célula sigue viva, pero deja de dividirse. También había menos NAD+, una molécula que ayuda a las células a obtener energía.",
+      "Para entender la relación, estudiaron unas células humanas de la placenta llamadas trofoblastos. En el cultivo, las células que habían recibido metformina se desplazaron mejor y pudieron penetrar con más facilidad en su entorno. También mostraron menos señales de senescencia y recuperaron el equilibrio en sus mitocondrias, las partes de la célula que ayudan a producir energía.",
+      "El equipo relaciona esos cambios con NAMPT, una proteína que ayuda a fabricar NAD+, y SIRT1, otra proteína que necesita NAD+ para funcionar. En las muestras humanas con preeclampsia, se detectó una menor expresión de NAMPT y SIRT1, es decir, menos señales de que las células las estaban fabricando.",
+      "En ratonas, los investigadores provocaron un cuadro parecido a la preeclampsia precoz. Con metformina, el equilibrio del NAD+ en la placenta se recuperó y disminuyeron tanto los signos de senescencia como los síntomas del cuadro."
+    ],
+    "impact": "Con las muestras se puede ver qué cambia en la placenta. Los experimentos ayudan a estudiar por qué podría ocurrir.",
+    "limit": "El resumen no cuantifica la mejoría. Este trabajo no demuestra que la metformina prevenga la preeclampsia precoz en embarazadas ni permite saber si es segura para ese fin.",
+    "evidence": "Experimentos en ratonas y células, con comparación de muestras humanas",
+    "model": "Modelo de preeclampsia precoz inducida en ratonas. Cultivo de trofoblastos humanos del primer trimestre de la línea HTR-8/SVneo y análisis de placentas humanas.",
+    "art": "cell",
+    "reading_basis": "abstract",
+    "published_at": "2026-12-28",
+    "retrieved_at": "2026-12-28",
+    "slug": "la-metformina-redujo-signos-de-senescencia-en-placentas-de-raton",
+    "date": "24 de diciembre de 2026",
+    "archive": false,
+    "minutes": 2,
+    "week": "2026-W53",
+    "author": "Alma Guerra",
+    "url": "https://memento-non-mori-livid.vercel.app/noticias/la-metformina-redujo-signos-de-senescencia-en-placentas-de-raton/index.html",
+    "source": {
+      "pmid": "43242845",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43242845/",
+      "doi": "10.1016/j.placenta.2026.12.023",
+      "journal": "Placenta",
+      "authors": [
+        "Huihui Yu",
+        "Xuan Zhou",
+        "Zizhuo Wang",
+        "Nary Long",
+        "Junjie Yuan",
+        "Weikun Li",
+        "Rui Su",
+        "Zhenzhen He",
+        "Yi Jiang",
+        "Zerui Wang",
+        "Jianli Wu",
+        "Wencheng Ding",
+        "Shaoshuai Wang",
+        "Ling Feng"
+      ],
+      "title": "Metformin alleviates placental senescence to prevent early-onset preeclampsia involving the NAMPT-NAD+-SIRT1 axis.",
+      "publication_date": "2026 Dec 24"
+    }
+  },
+  {
     "id": "43229192",
     "topic": "Inflamación",
     "art": "cell",
