@@ -1,5 +1,68 @@
 [
   {
+    "id": "43245685",
+    "topic": "Biomarcadores",
+    "group": "observational",
+    "level": 3,
+    "people": "6 personas",
+    "themes": [
+      "laboratorio"
+    ],
+    "hallmarks": [
+      "senescencia"
+    ],
+    "title": "Qué revelaron las biopsias de riñón en seis personas con Fabry",
+    "summary": "Seis personas con enfermedad de Fabry conservaban la función renal. En sus biopsias apareció más cantidad de una proteína ligada a la senescencia que en el tejido renal sano.",
+    "seen": "En las biopsias de las 6 personas estudiadas, el equipo detectó en conjunto más señal de la proteína p16 que en el tejido renal sano de comparación.",
+    "who": "Seis personas con una variante de aparición tardía de la enfermedad de Fabry y posibles cambios en el riñón en las pruebas de imagen.",
+    "takeaway": "Que el riñón siga funcionando bien y que algunas de sus células ya muestren cambios son dos cosas que pueden pasar a la vez.",
+    "body": [
+      "Los riñones de estas seis personas seguían funcionando bien. Los análisis de orina no mostraban pérdidas de proteínas ni sangre al microscopio. Pero había una pista que me parece importante. Las pruebas de imagen ya sugerían que algo podía estar cambiando.",
+      "Todas tenían la misma variante genética, llamada N215S, asociada a una forma de la enfermedad de Fabry que aparece tarde. El equipo volvió a estudiar sus biopsias, pequeñas muestras de tejido del riñón.",
+      "Encontró cambios en unas células que ayudan a filtrar la sangre. Además, usó una técnica que permite ver al microscopio una proteína llamada p16 mediante una señal de luz. Esta proteína se asocia a la senescencia, un estado en el que una célula sigue viva aunque haya dejado de dividirse.",
+      "La señal fue más intensa en las muestras de Fabry que en el tejido renal de aspecto normal. Se concentraba sobre todo en los túbulos, unos conductos diminutos del riñón.",
+      "El equipo hizo otra comparación con muestras de riñones trasplantados que sufrían rechazo crónico. Esta vez no detectó una diferencia clara en la señal de p16 entre ese grupo y el de Fabry."
+    ],
+    "impact": "La siguiente pregunta es si esa señal permite anticipar qué riñones perderán función. Para saberlo habría que seguir a las personas a lo largo del tiempo.",
+    "limit": "Son seis casos seleccionados de una sola variante genética. La señal de p16 por sí sola no confirma que una célula haya dejado de dividirse ni permite predecir cómo evolucionará cada persona.",
+    "evidence": "Estudio observacional de biopsias renales",
+    "model": "Análisis retrospectivo de tejido de seis pacientes con la variante N215S del gen GLA. Se comparó con tejido de aspecto normal y con tejido de trasplantes con rechazo crónico mediado por anticuerpos.",
+    "art": "cell",
+    "reading_basis": "abstract",
+    "published_at": "2026-12-30",
+    "retrieved_at": "2026-12-30",
+    "slug": "que-revelaron-las-biopsias-de-rinon-en-seis-personas-con-fabry",
+    "date": "diciembre de 2026",
+    "archive": false,
+    "minutes": 2,
+    "week": "2026-W53",
+    "author": "Alma Guerra",
+    "url": "https://memento-non-mori-livid.vercel.app/noticias/que-revelaron-las-biopsias-de-rinon-en-seis-personas-con-fabry/index.html",
+    "source": {
+      "pmid": "43245685",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43245685/",
+      "doi": "10.1093/ckj/sfag423",
+      "journal": "Clinical kidney journal",
+      "authors": [
+        "Dario Troise",
+        "Michele Rossini",
+        "Giuseppe Stefano Netti",
+        "Silvia Mercuri",
+        "Roberta Rossi",
+        "Costanza Allegra",
+        "Luciano Tartaglia",
+        "Matteo Gravina",
+        "Paola Pontrelli",
+        "Loreto Gesualdo",
+        "Elena Ranieri",
+        "Giovanni Stallone",
+        "Barbara Infante"
+      ],
+      "title": "Renal senescence-associated pathways are activated early in Fabry disease: evidence from kidney tissue study.",
+      "publication_date": "2026 Dec"
+    }
+  },
+  {
     "id": "43242008",
     "topic": "Senescencia",
     "group": "preclinical",
